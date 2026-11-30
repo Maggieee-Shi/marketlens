@@ -1,5 +1,7 @@
 # MarketLens: E-Commerce Customer Analytics & NL-to-SQL Assistant
 
+**[📊 Live Tableau dashboard](https://public.tableau.com/app/profile/qiannan.shi/viz/MarketLens-OlistE-CommerceAnalytics/MarketLensDashboard)** · **[💻 Code](https://github.com/Maggieee-Shi/marketlens)**
+
 MarketLens analyzes 99K real orders from **Olist**, a Brazilian online marketplace (2016–2018), to answer three business questions:
 
 1. **Who are our customers, and where does revenue come from?** RFM segmentation with k-means.
@@ -85,14 +87,15 @@ On macOS with a newer default Java: `brew install openjdk@17`, then
 
 ## Tableau dashboard
 
-Load the CSVs in `outputs/tableau/` into Tableau Public:
+**Live:** [MarketLens dashboard on Tableau Public](https://public.tableau.com/app/profile/qiannan.shi/viz/MarketLens-OlistE-CommerceAnalytics/MarketLensDashboard)
+
+Built from `outputs/tableau/MarketLens_Tableau.xlsx` (one sheet per extract below):
 - `monthly_kpis.csv`: orders, customers, revenue, AOV, late rate, negative-review rate by month
 - `state_fulfillment.csv`: delivery time, late rate and freight ratio by customer state (map)
 - `category_performance.csv`: revenue, review score and late rate by category
 - `segment_summary.csv`: customer and revenue share per RFM segment
 - `lateness_vs_reviews.csv`: negative-review rate by delivery timing
 
-Dashboard link: _add after publishing_
 
 ## Data
 
