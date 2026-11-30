@@ -1,0 +1,9 @@
+pyspark==3.5.3
+pandas>=2.2
+pyarrow>=15
+scikit-learn>=1.5
+scipy>=1.13
+matplotlib>=3.8
+anthropic>=0.40
+setuptools
+openai>=1.50  # needed when using an OpenAI key

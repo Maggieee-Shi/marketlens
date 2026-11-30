@@ -1,0 +1,62 @@
+{
+  "customers": 93357,
+  "silhouette_by_k": {
+    "3": 0.353,
+    "4": 0.367,
+    "5": 0.352,
+    "6": 0.344,
+    "7": 0.358,
+    "8": 0.347
+  },
+  "best_k": 4,
+  "segments": [
+    {
+      "cluster": 3,
+      "customers": 27856,
+      "recency_days": 173.452,
+      "frequency": 1.0,
+      "monetary": 318.231,
+      "avg_review": 4.037,
+      "late_share": 0.1,
+      "segment": "Recent high-value one-time buyers",
+      "share_of_customers": 0.298,
+      "share_of_revenue": 0.575
+    },
+    {
+      "cluster": 1,
+      "customers": 27010,
+      "recency_days": 425.363,
+      "frequency": 1.0,
+      "monetary": 119.547,
+      "avg_review": 4.219,
+      "late_share": 0.05,
+      "segment": "Lapsed mid-value one-time buyers",
+      "share_of_customers": 0.289,
+      "share_of_revenue": 0.209
+    },
+    {
+      "cluster": 0,
+      "customers": 35690,
+      "recency_days": 147.808,
+      "frequency": 1.0,
+      "monetary": 69.053,
+      "avg_review": 4.191,
+      "late_share": 0.09,
+      "segment": "Recent low-value one-time buyers",
+      "share_of_customers": 0.382,
+      "share_of_revenue": 0.16
+    },
+    {
+      "cluster": 2,
+      "customers": 2801,
+      "recency_days": 220.295,
+      "frequency": 2.114,
+      "monetary": 308.589,
+      "avg_review": 4.203,
+      "late_share": 0.07,
+      "segment": "Repeat buyers",
+      "share_of_customers": 0.03,
+      "share_of_revenue": 0.056
+    }
+  ]
+}

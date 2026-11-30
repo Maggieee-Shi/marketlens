@@ -1,0 +1,9 @@
+lateness,orders,negative_review_rate
+>14d early,35118,0.0903
+7-14d early,36368,0.0891
+1-7d early,15761,0.102
+0-1d early,1458,0.1064
+0-3d late,2618,0.1968
+3-7d late,1832,0.6167
+7-14d late,1764,0.7816
+>14d late,1551,0.7873

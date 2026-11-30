@@ -1,0 +1,589 @@
+{
+  "summary": {
+    "model": "gpt-5.6-luna",
+    "k_tables": 4,
+    "schema_retrieval_recall": "30/30",
+    "execution_accuracy": 0.9,
+    "strict_accuracy": 0.8,
+    "by_difficulty": {
+      "easy": "10/10",
+      "medium": "9/10",
+      "hard": "8/10"
+    },
+    "valid_sql_rate": 1.0,
+    "fixed_by_self_correction": 0,
+    "avg_latency_s": 2.95
+  },
+  "cases": [
+    {
+      "sql": "SELECT COUNT(*) AS order_count\nFROM fct_orders",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "order_items",
+        "reviews"
+      ],
+      "latency_s": 1.37,
+      "id": 1,
+      "question": "How many orders are in the dataset?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT COUNT(*) FROM fct_orders",
+      "gold_preview": "[(99441,)]",
+      "pred_preview": "[(99441,)]"
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT customer_unique_id) AS unique_customers\nFROM fct_orders\nWHERE customer_unique_id IS NOT NULL",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "customers",
+        "order_items",
+        "payments",
+        "fct_orders"
+      ],
+      "latency_s": 2.04,
+      "id": 2,
+      "question": "How many unique customers placed at least one order?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT COUNT(DISTINCT customer_unique_id) FROM fct_orders",
+      "gold_preview": "[(96096,)]",
+      "pred_preview": "[(96096,)]"
+    },
+    {
+      "sql": "SELECT ROUND(SUM(payment_value), 4) AS total_revenue\nFROM fct_orders\nWHERE order_status = 'delivered'",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "payments",
+        "reviews"
+      ],
+      "latency_s": 1.84,
+      "id": 3,
+      "question": "What is total revenue from delivered orders?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT ROUND(SUM(payment_value), 4) FROM fct_orders WHERE order_status = 'delivered'",
+      "gold_preview": "[(15422461.77,)]",
+      "pred_preview": "[(15422461.77,)]"
+    },
+    {
+      "sql": "SELECT COUNT(*) AS canceled_orders\nFROM fct_orders\nWHERE order_status = 'canceled'",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "reviews",
+        "customers"
+      ],
+      "latency_s": 1.26,
+      "id": 4,
+      "question": "How many orders were canceled?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT COUNT(*) FROM fct_orders WHERE order_status = 'canceled'",
+      "gold_preview": "[(625,)]",
+      "pred_preview": "[(625,)]"
+    },
+    {
+      "sql": "SELECT AVG(review_score) AS average_review_score\nFROM fct_orders\nWHERE review_score IS NOT NULL",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "payments",
+        "fct_orders",
+        "reviews",
+        "order_items"
+      ],
+      "latency_s": 2.2,
+      "id": 5,
+      "question": "What is the average review score across all reviewed orders?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT ROUND(AVG(review_score), 4) FROM fct_orders WHERE review_score IS NOT NULL",
+      "gold_preview": "[(4.0864,)]",
+      "pred_preview": "[(4.086386346822333,)]"
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT order_id) AS boleto_orders\nFROM payments\nWHERE payment_type = 'boleto'",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "sellers",
+        "customers"
+      ],
+      "latency_s": 2.36,
+      "id": 6,
+      "question": "How many orders were paid with boleto?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT COUNT(*) FROM fct_orders WHERE payment_type = 'boleto'",
+      "gold_preview": "[(19784,)]",
+      "pred_preview": "[(19784,)]"
+    },
+    {
+      "sql": "SELECT ROUND(\n  CAST(SUM(CASE WHEN is_late = 1 THEN 1 ELSE 0 END) AS REAL) / COUNT(*),\n  4\n) AS late_delivery_share\nFROM fct_orders\nWHERE order_status = 'delivered'",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "payments",
+        "products"
+      ],
+      "latency_s": 2.77,
+      "id": 7,
+      "question": "What share of delivered orders arrived late?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT ROUND(AVG(is_late), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL",
+      "gold_preview": "[(0.0805,)]",
+      "pred_preview": "[(0.0805,)]"
+    },
+    {
+      "sql": "SELECT ROUND(AVG(delivery_days), 4) AS average_delivery_days\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND delivery_days IS NOT NULL",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "payments",
+        "category_translation"
+      ],
+      "latency_s": 1.08,
+      "id": 8,
+      "question": "What is the average delivery time in days for delivered orders?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT ROUND(AVG(delivery_days), 4) FROM fct_orders WHERE order_status = 'delivered' AND delivery_days IS NOT NULL",
+      "gold_preview": "[(12.5582,)]",
+      "pred_preview": "[(12.5582,)]"
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT seller_id) AS seller_count\nFROM sellers",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "sellers",
+        "reviews",
+        "payments"
+      ],
+      "latency_s": 1.87,
+      "id": 9,
+      "question": "How many sellers are there?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT COUNT(DISTINCT seller_id) FROM sellers",
+      "gold_preview": "[(3095,)]",
+      "pred_preview": "[(3095,)]"
+    },
+    {
+      "sql": "SELECT\n  customer_state,\n  COUNT(*) AS order_count\nFROM fct_orders\nWHERE customer_state IS NOT NULL\nGROUP BY customer_state\nORDER BY order_count DESC\nLIMIT 1",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "customers",
+        "order_items",
+        "payments"
+      ],
+      "latency_s": 1.68,
+      "id": 10,
+      "question": "Which customer state placed the most orders?",
+      "correct": true,
+      "strict_correct": false,
+      "gold_sql": "SELECT customer_state FROM fct_orders GROUP BY customer_state ORDER BY COUNT(*) DESC LIMIT 1",
+      "gold_preview": "[('SP',)]",
+      "pred_preview": "[('SP', 41746)]"
+    },
+    {
+      "sql": "SELECT\n  purchase_month,\n  ROUND(SUM(payment_value), 4) AS total_revenue\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND purchase_month >= '2017-01'\n  AND purchase_month <= '2017-12'\n  AND purchase_month IS NOT NULL\nGROUP BY purchase_month\nORDER BY purchase_month",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "products",
+        "payments",
+        "category_translation"
+      ],
+      "latency_s": 2.14,
+      "id": 11,
+      "question": "Show total revenue from delivered orders for each month of 2017.",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT purchase_month, ROUND(SUM(payment_value), 4) FROM fct_orders WHERE order_status = 'delivered' AND purchase_month LIKE '2017-%' GROUP BY purchase_month ORDER BY purchase_month",
+      "gold_preview": "[('2017-01', 127545.67), ('2017-02', 271298.65), ('2017-03', 414369.39)] ... (12 rows)",
+      "pred_preview": "[('2017-01', 127545.67), ('2017-02', 271298.65), ('2017-03', 414369.39)] ... (12 rows)"
+    },
+    {
+      "sql": "SELECT\n  category,\n  ROUND(SUM(payment_value), 4) AS revenue\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND category IS NOT NULL\nGROUP BY category\nORDER BY revenue DESC, category\nLIMIT 5",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "payments",
+        "category_translation"
+      ],
+      "latency_s": 2.07,
+      "id": 12,
+      "question": "What are the top 5 product categories by revenue from delivered orders?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT category, ROUND(SUM(payment_value), 4) AS revenue FROM fct_orders WHERE order_status = 'delivered' GROUP BY category ORDER BY revenue DESC LIMIT 5",
+      "gold_preview": "[('health_beauty', 1412848.67), ('watches_gifts', 1265742.25), ('bed_bath_table', 1226962.66)] ... (5 rows)",
+      "pred_preview": "[('health_beauty', 1412848.67), ('watches_gifts', 1265742.25), ('bed_bath_table', 1226962.66)] ... (5 rows)"
+    },
+    {
+      "sql": "SELECT\n  customer_state,\n  ROUND(AVG(is_late), 4) AS late_delivery_rate\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND customer_state IS NOT NULL\nGROUP BY customer_state\nORDER BY late_delivery_rate DESC",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "customers",
+        "order_items",
+        "reviews"
+      ],
+      "latency_s": 2.76,
+      "id": 13,
+      "question": "What is the late-delivery rate in each customer state? Sort from highest to lowest.",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT customer_state, ROUND(AVG(is_late), 4) AS late_rate FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL GROUP BY customer_state ORDER BY late_rate DESC",
+      "gold_preview": "[('AL', 0.2393), ('MA', 0.1953), ('PI', 0.1597)] ... (27 rows)",
+      "pred_preview": "[('AL', 0.2393), ('MA', 0.1953), ('PI', 0.1597)] ... (27 rows)"
+    },
+    {
+      "sql": "SELECT\n  CASE\n    WHEN is_late = 1 THEN 'late'\n    ELSE 'on-time'\n  END AS delivery_timing,\n  ROUND(AVG(review_score), 4) AS average_review_score\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND is_late IS NOT NULL\nGROUP BY\n  CASE\n    WHEN is_late = 1 THEN 'late'\n    ELSE 'on-time'\n  END",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "category_translation",
+        "order_items"
+      ],
+      "latency_s": 3.47,
+      "id": 14,
+      "question": "What is the average review score for late versus on-time delivered orders?",
+      "correct": false,
+      "strict_correct": false,
+      "gold_sql": "SELECT is_late, ROUND(AVG(review_score), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL AND review_score IS NOT NULL GROUP BY is_late ORDER BY is_late",
+      "gold_preview": "[(0.0, 4.2941), (1.0, 2.5509)]",
+      "pred_preview": "[('late', 2.5509), ('on-time', 4.2941)]"
+    },
+    {
+      "sql": "SELECT\n  payment_type,\n  ROUND(AVG(payment_value), 4) AS average_order_value\nFROM fct_orders\nWHERE payment_type IS NOT NULL\nGROUP BY payment_type",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "payments",
+        "order_items",
+        "fct_orders",
+        "category_translation"
+      ],
+      "latency_s": 1.84,
+      "id": 15,
+      "question": "What is the average order value (payment) for each payment type?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT payment_type, ROUND(AVG(payment_value), 4) FROM fct_orders WHERE payment_type IS NOT NULL GROUP BY payment_type ORDER BY payment_type",
+      "gold_preview": "[('boleto', 145.0344), ('credit_card', 166.6335), ('debit_card', 142.7242)] ... (5 rows)",
+      "pred_preview": "[('boleto', 145.0344), ('credit_card', 166.6335), ('debit_card', 142.7242)] ... (5 rows)"
+    },
+    {
+      "sql": "SELECT\n  purchase_month,\n  COUNT(order_id) AS order_count\nFROM fct_orders\nWHERE purchase_month LIKE '2018-%'\n  AND purchase_month IS NOT NULL\nGROUP BY purchase_month\nORDER BY purchase_month",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "products",
+        "order_items"
+      ],
+      "latency_s": 2.26,
+      "id": 16,
+      "question": "How many orders were placed in each month of 2018?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT purchase_month, COUNT(*) FROM fct_orders WHERE purchase_month LIKE '2018-%' GROUP BY purchase_month ORDER BY purchase_month",
+      "gold_preview": "[('2018-01', 7269), ('2018-02', 6728), ('2018-03', 7211)] ... (10 rows)",
+      "pred_preview": "[('2018-01', 7269), ('2018-02', 6728), ('2018-03', 7211)] ... (10 rows)"
+    },
+    {
+      "sql": "SELECT\n  oi.seller_id,\n  ROUND(SUM(oi.price), 4) AS item_revenue\nFROM order_items AS oi\nJOIN fct_orders AS fo\n  ON fo.order_id = oi.order_id\nWHERE fo.order_status = 'delivered'\n  AND oi.seller_id IS NOT NULL\nGROUP BY oi.seller_id\nORDER BY item_revenue DESC\nLIMIT 10",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "category_translation",
+        "payments"
+      ],
+      "latency_s": 2.4,
+      "id": 17,
+      "question": "Which 10 sellers generated the most item revenue (sum of item price) on delivered orders?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT oi.seller_id, ROUND(SUM(oi.price), 4) AS revenue FROM order_items oi JOIN fct_orders f ON f.order_id = oi.order_id WHERE f.order_status = 'delivered' GROUP BY oi.seller_id ORDER BY revenue DESC LIMIT 10",
+      "gold_preview": "[('4869f7a5dfa277a7dca6462dcf3b52b2', 226987.93), ('53243585a1d6dc2643021fd1853d8905', 217940.44), ('4a3ca9315b744ce9f8e9374361493884', 196882.12)] ... (10 rows)",
+      "pred_preview": "[('4869f7a5dfa277a7dca6462dcf3b52b2', 226987.93), ('53243585a1d6dc2643021fd1853d8905', 217940.44), ('4a3ca9315b744ce9f8e9374361493884', 196882.12)] ... (10 rows)"
+    },
+    {
+      "sql": "SELECT ROUND(\n  1.0 * SUM(CASE WHEN review_score IN (1, 2) THEN 1 ELSE 0 END)\n  / NULLIF(COUNT(review_score), 0),\n  4\n) AS negative_review_share\nFROM fct_orders\nWHERE review_score IS NOT NULL",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "reviews",
+        "products"
+      ],
+      "latency_s": 3.57,
+      "id": 18,
+      "question": "What share of orders with a review got a negative review (score 1 or 2)?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT ROUND(AVG(is_negative_review), 4) FROM fct_orders WHERE review_score IS NOT NULL",
+      "gold_preview": "[(0.1469,)]",
+      "pred_preview": "[(0.1469,)]"
+    },
+    {
+      "sql": "SELECT\n  category,\n  COUNT(*) AS delivered_orders,\n  ROUND(AVG(review_score), 4) AS average_review_score\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND category IS NOT NULL\nGROUP BY category\nHAVING COUNT(*) >= 500\nORDER BY average_review_score ASC, category\nLIMIT 5",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "reviews",
+        "category_translation"
+      ],
+      "latency_s": 4.71,
+      "id": 19,
+      "question": "Which 5 categories with at least 500 delivered orders have the lowest average review score?",
+      "correct": true,
+      "strict_correct": false,
+      "gold_sql": "SELECT category, ROUND(AVG(review_score), 4) AS avg_score FROM fct_orders WHERE order_status = 'delivered' AND review_score IS NOT NULL GROUP BY category HAVING COUNT(*) >= 500 ORDER BY avg_score ASC LIMIT 5",
+      "gold_preview": "[('office_furniture', 3.6471), ('bed_bath_table', 4.0078), ('unknown', 4.0336)] ... (5 rows)",
+      "pred_preview": "[('office_furniture', 1251, 3.6471), ('bed_bath_table', 9184, 4.0078), ('unknown', 1378, 4.0336)] ... (5 rows)"
+    },
+    {
+      "sql": "SELECT\n  customer_state,\n  ROUND(AVG(freight_ratio), 4) AS average_freight_ratio\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND customer_state IS NOT NULL\nGROUP BY customer_state\nORDER BY average_freight_ratio DESC",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "customers",
+        "category_translation"
+      ],
+      "latency_s": 4.58,
+      "id": 20,
+      "question": "What is the average freight ratio (freight divided by item value) by customer state for delivered orders, highest first?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT customer_state, ROUND(AVG(freight_ratio), 4) AS fr FROM fct_orders WHERE order_status = 'delivered' AND freight_ratio IS NOT NULL GROUP BY customer_state ORDER BY fr DESC",
+      "gold_preview": "[('RR', 0.6008), ('RO', 0.579), ('MA', 0.5373)] ... (27 rows)",
+      "pred_preview": "[('RR', 0.6008), ('RO', 0.579), ('MA', 0.5373)] ... (27 rows)"
+    },
+    {
+      "sql": "WITH customer_orders AS (\n    SELECT\n        customer_unique_id,\n        COUNT(DISTINCT order_id) AS order_count\n    FROM fct_orders\n    WHERE customer_unique_id IS NOT NULL\n    GROUP BY customer_unique_id\n)\nSELECT ROUND(\n    CAST(SUM(CASE WHEN order_count > 1 THEN 1 ELSE 0 END) AS REAL)\n    / COUNT(*),\n    4\n) AS repeat_customer_fraction\nFROM customer_orders",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "customers",
+        "payments"
+      ],
+      "latency_s": 3.16,
+      "id": 21,
+      "question": "What percentage of customers placed more than one order? Return it as a fraction.",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT ROUND(AVG(n > 1), 4) FROM (SELECT customer_unique_id, COUNT(*) AS n FROM fct_orders GROUP BY customer_unique_id)",
+      "gold_preview": "[(0.0312,)]",
+      "pred_preview": "[(0.0312,)]"
+    },
+    {
+      "sql": "SELECT\n  CASE WHEN is_late = 1 THEN 'late' ELSE 'on_time' END AS delivery_timing,\n  ROUND(AVG(CAST(is_negative_review AS REAL)), 4) AS negative_review_rate\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND is_late IS NOT NULL\n  AND is_negative_review IS NOT NULL\nGROUP BY CASE WHEN is_late = 1 THEN 'late' ELSE 'on_time' END",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "order_items",
+        "category_translation"
+      ],
+      "latency_s": 4.53,
+      "id": 22,
+      "question": "For delivered orders, what is the negative-review rate when the order arrived on time versus late?",
+      "correct": false,
+      "strict_correct": false,
+      "gold_sql": "SELECT is_late, ROUND(AVG(is_negative_review), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL AND review_score IS NOT NULL GROUP BY is_late ORDER BY is_late",
+      "gold_preview": "[(0.0, 0.0922), (1.0, 0.5446)]",
+      "pred_preview": "[('late', 0.5446), ('on_time', 0.0922)]"
+    },
+    {
+      "sql": "WITH monthly_revenue AS (\n    SELECT\n        purchase_month,\n        SUM(payment_value) AS revenue\n    FROM fct_orders\n    WHERE order_status = 'delivered'\n      AND purchase_month BETWEEN '2016-12' AND '2017-12'\n      AND purchase_month IS NOT NULL\n    GROUP BY purchase_month\n),\nwith_previous AS (\n    SELECT\n        purchase_month,\n        revenue,\n        LAG(revenue) OVER (ORDER BY purchase_month) AS previous_revenue\n    FROM monthly_revenue\n)\nSELECT\n    purchase_month,\n    ROUND((revenue - previous_revenue) / NULLIF(previous_revenue, 0), 4) AS mom_growth_rate\nFROM with_previous\nWHERE purchase_month BETWEEN '2017-02' AND '2017-12'\nORDER BY purchase_month",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "reviews",
+        "payments"
+      ],
+      "latency_s": 7.27,
+      "id": 23,
+      "question": "What was the month-over-month growth rate in delivered-order revenue for each month in 2017 (excluding January)?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "WITH m AS (SELECT purchase_month, SUM(payment_value) AS rev FROM fct_orders WHERE order_status = 'delivered' AND purchase_month BETWEEN '2016-12' AND '2017-12' GROUP BY purchase_month), g AS (SELECT purchase_month, ROUND(rev / LAG(rev) OVER (ORDER BY purchase_month) - 1, 4) AS growth FROM m) SELECT purchase_month, growth FROM g WHERE purchase_month BETWEEN '2017-02' AND '2017-12' ORDER BY purchase_month",
+      "gold_preview": "[('2017-02', 1.1271), ('2017-03', 0.5274), ('2017-04', -0.0565)] ... (11 rows)",
+      "pred_preview": "[('2017-02', 1.1271), ('2017-03', 0.5274), ('2017-04', -0.0565)] ... (11 rows)"
+    },
+    {
+      "sql": "SELECT\n  main_seller_state,\n  COUNT(*) AS delivered_orders,\n  ROUND(SUM(CASE WHEN is_late = 1 THEN 1 ELSE 0 END) * 1.0 / COUNT(*), 4) AS late_delivery_rate\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND main_seller_state IS NOT NULL\nGROUP BY main_seller_state\nHAVING COUNT(*) >= 1000\nORDER BY late_delivery_rate DESC, main_seller_state\nLIMIT 3",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "payments",
+        "category_translation"
+      ],
+      "latency_s": 3.47,
+      "id": 24,
+      "question": "Which seller states have the highest late-delivery rate on delivered orders, among states with at least 1000 such orders? Show the top 3.",
+      "correct": true,
+      "strict_correct": false,
+      "gold_sql": "SELECT main_seller_state, ROUND(AVG(is_late), 4) AS late_rate FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL GROUP BY main_seller_state HAVING COUNT(*) >= 1000 ORDER BY late_rate DESC LIMIT 3",
+      "gold_preview": "[('SP', 0.087), ('RJ', 0.0842), ('PR', 0.0649)]",
+      "pred_preview": "[('SP', 68392, 0.087), ('RJ', 4183, 0.0842), ('PR', 7444, 0.0649)]"
+    },
+    {
+      "sql": "SELECT\n  CASE\n    WHEN same_state = 1 THEN 'same_state'\n    WHEN same_state = 0 THEN 'different_state'\n  END AS seller_customer_state_match,\n  COUNT(*) AS delivered_orders,\n  SUM(is_late) AS late_orders,\n  ROUND(SUM(is_late) * 1.0 / COUNT(*), 4) AS late_delivery_rate\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND same_state IS NOT NULL\nGROUP BY same_state\nORDER BY same_state DESC",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "customers",
+        "order_items",
+        "reviews"
+      ],
+      "latency_s": 3.0,
+      "id": 25,
+      "question": "Among delivered orders, how does the late-delivery rate compare when the seller and customer are in the same state versus different states?",
+      "correct": false,
+      "strict_correct": false,
+      "gold_sql": "SELECT same_state, ROUND(AVG(is_late), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL AND same_state IS NOT NULL GROUP BY same_state ORDER BY same_state",
+      "gold_preview": "[(0.0, 0.092), (1.0, 0.0599)]",
+      "pred_preview": "[('same_state', 34695, 2079.0, 0.0599), ('different_state', 61783, 5686.0, 0.092)]"
+    },
+    {
+      "sql": "SELECT\n  customer_unique_id,\n  ROUND(SUM(payment_value), 4) AS total_spend,\n  COUNT(order_id) AS order_count\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND customer_unique_id IS NOT NULL\nGROUP BY customer_unique_id\nORDER BY total_spend DESC, customer_unique_id\nLIMIT 5",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "customers",
+        "category_translation"
+      ],
+      "latency_s": 2.22,
+      "id": 26,
+      "question": "Who are the top 5 customers by total spend on delivered orders, and how many orders did each place?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT customer_unique_id, ROUND(SUM(payment_value), 4) AS spend, COUNT(*) AS orders FROM fct_orders WHERE order_status = 'delivered' GROUP BY customer_unique_id ORDER BY spend DESC LIMIT 5",
+      "gold_preview": "[('0a0a92112bd4c708ca5fde585afaa872', 13664.08, 1), ('da122df9eeddfedc1dc1f5349a1a690c', 7571.63, 2), ('763c8b1c9c68a0229c42c9fc6f662b93', 7274.88, 1)] ... (5 rows)",
+      "pred_preview": "[('0a0a92112bd4c708ca5fde585afaa872', 13664.08, 1), ('da122df9eeddfedc1dc1f5349a1a690c', 7571.63, 2), ('763c8b1c9c68a0229c42c9fc6f662b93', 7274.88, 1)] ... (5 rows)"
+    },
+    {
+      "sql": "WITH category_revenue AS (\n    SELECT\n        category,\n        SUM(payment_value) AS revenue\n    FROM fct_orders\n    WHERE order_status = 'delivered'\n      AND category IS NOT NULL\n    GROUP BY category\n    ORDER BY revenue DESC\n    LIMIT 10\n),\ntotal_revenue AS (\n    SELECT SUM(payment_value) AS revenue\n    FROM fct_orders\n    WHERE order_status = 'delivered'\n)\nSELECT ROUND(SUM(category_revenue.revenue) / NULLIF(total_revenue.revenue, 0), 4) AS top_10_category_revenue_share\nFROM category_revenue\nCROSS JOIN total_revenue",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "payments",
+        "reviews"
+      ],
+      "latency_s": 5.44,
+      "id": 27,
+      "question": "What share of delivered-order revenue comes from the top 10 categories?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "WITH c AS (SELECT category, SUM(payment_value) AS rev FROM fct_orders WHERE order_status = 'delivered' GROUP BY category) SELECT ROUND((SELECT SUM(rev) FROM (SELECT rev FROM c ORDER BY rev DESC LIMIT 10)) / SUM(rev), 4) FROM c",
+      "gold_preview": "[(0.6236,)]",
+      "pred_preview": "[(0.6236,)]"
+    },
+    {
+      "sql": "SELECT\n  payment_type,\n  ROUND(AVG(installments), 4) AS avg_installments,\n  ROUND(\n    COUNT(DISTINCT CASE WHEN installments > 1 THEN order_id END) * 1.0\n    / COUNT(DISTINCT order_id),\n    4\n  ) AS share_orders_more_than_one_installment\nFROM fct_orders\nWHERE payment_type IS NOT NULL\nGROUP BY payment_type",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "payments",
+        "products",
+        "order_items"
+      ],
+      "latency_s": 4.27,
+      "id": 28,
+      "question": "For each payment type, what is the average number of installments and the share of orders paid in more than one installment?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT payment_type, ROUND(AVG(installments), 4), ROUND(AVG(installments > 1), 4) FROM fct_orders WHERE payment_type IS NOT NULL GROUP BY payment_type ORDER BY payment_type",
+      "gold_preview": "[('boleto', 1.0, 0.0), ('credit_card', 3.5297, 0.674), ('debit_card', 1.0, 0.0)] ... (5 rows)",
+      "pred_preview": "[('boleto', 1.0, 0.0), ('credit_card', 3.5297, 0.674), ('debit_card', 1.0, 0.0)] ... (5 rows)"
+    },
+    {
+      "sql": "WITH seller_categories AS (\n    SELECT\n        oi.seller_id,\n        COUNT(DISTINCT ct.product_category_name_english) AS category_count\n    FROM order_items AS oi\n    JOIN fct_orders AS fo\n        ON fo.order_id = oi.order_id\n    JOIN products AS p\n        ON p.product_id = oi.product_id\n    JOIN category_translation AS ct\n        ON ct.product_category_name = p.product_category_name\n    WHERE fo.order_status = 'delivered'\n      AND oi.seller_id IS NOT NULL\n      AND ct.product_category_name_english IS NOT NULL\n    GROUP BY oi.seller_id\n    HAVING COUNT(DISTINCT ct.product_category_name_english) > 5\n)\nSELECT COUNT(*) AS seller_count\nFROM seller_categories",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "category_translation",
+        "products",
+        "order_items"
+      ],
+      "latency_s": 4.39,
+      "id": 29,
+      "question": "How many sellers sold in more than 5 different product categories (English names) on delivered orders?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT COUNT(*) FROM (SELECT oi.seller_id FROM order_items oi JOIN fct_orders f ON f.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN category_translation t ON t.product_category_name = p.product_category_name WHERE f.order_status = 'delivered' GROUP BY oi.seller_id HAVING COUNT(DISTINCT t.product_category_name_english) > 5)",
+      "gold_preview": "[(177,)]",
+      "pred_preview": "[(177,)]"
+    },
+    {
+      "sql": "SELECT\n  purchase_month,\n  ROUND(AVG(days_late), 4) AS avg_days_late\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND is_late = 1\n  AND purchase_month IS NOT NULL\n  AND purchase_month BETWEEN '2018-01' AND '2018-12'\nGROUP BY purchase_month\nORDER BY purchase_month",
+      "error": null,
+      "retried": false,
+      "tables": [
+        "fct_orders",
+        "order_items",
+        "products",
+        "payments"
+      ],
+      "latency_s": 2.51,
+      "id": 30,
+      "question": "What is the average number of days late for late delivered orders, by month in 2018?",
+      "correct": true,
+      "strict_correct": true,
+      "gold_sql": "SELECT purchase_month, ROUND(AVG(days_late), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late = 1 AND purchase_month LIKE '2018-%' GROUP BY purchase_month ORDER BY purchase_month",
+      "gold_preview": "[('2018-01', 11.0697), ('2018-02', 11.9348), ('2018-03', 9.6313)] ... (8 rows)",
+      "pred_preview": "[('2018-01', 11.0697), ('2018-02', 11.9348), ('2018-03', 9.6313)] ... (8 rows)"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+[
+ {
+  "id": 1,
+  "difficulty": "easy",
+  "question": "How many orders are in the dataset?",
+  "sql": "SELECT COUNT(*) FROM fct_orders"
+ },
+ {
+  "id": 2,
+  "difficulty": "easy",
+  "question": "How many unique customers placed at least one order?",
+  "sql": "SELECT COUNT(DISTINCT customer_unique_id) FROM fct_orders"
+ },
+ {
+  "id": 3,
+  "difficulty": "easy",
+  "question": "What is total revenue from delivered orders?",
+  "sql": "SELECT ROUND(SUM(payment_value), 4) FROM fct_orders WHERE order_status = 'delivered'"
+ },
+ {
+  "id": 4,
+  "difficulty": "easy",
+  "question": "How many orders were canceled?",
+  "sql": "SELECT COUNT(*) FROM fct_orders WHERE order_status = 'canceled'"
+ },
+ {
+  "id": 5,
+  "difficulty": "easy",
+  "question": "What is the average review score across all reviewed orders?",
+  "sql": "SELECT ROUND(AVG(review_score), 4) FROM fct_orders WHERE review_score IS NOT NULL"
+ },
+ {
+  "id": 6,
+  "difficulty": "easy",
+  "question": "How many orders were paid with boleto?",
+  "sql": "SELECT COUNT(*) FROM fct_orders WHERE payment_type = 'boleto'"
+ },
+ {
+  "id": 7,
+  "difficulty": "easy",
+  "question": "What share of delivered orders arrived late?",
+  "sql": "SELECT ROUND(AVG(is_late), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL"
+ },
+ {
+  "id": 8,
+  "difficulty": "easy",
+  "question": "What is the average delivery time in days for delivered orders?",
+  "sql": "SELECT ROUND(AVG(delivery_days), 4) FROM fct_orders WHERE order_status = 'delivered' AND delivery_days IS NOT NULL"
+ },
+ {
+  "id": 9,
+  "difficulty": "easy",
+  "question": "How many sellers are there?",
+  "sql": "SELECT COUNT(DISTINCT seller_id) FROM sellers"
+ },
+ {
+  "id": 10,
+  "difficulty": "easy",
+  "question": "Which customer state placed the most orders?",
+  "sql": "SELECT customer_state FROM fct_orders GROUP BY customer_state ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ {
+  "id": 11,
+  "difficulty": "medium",
+  "question": "Show total revenue from delivered orders for each month of 2017.",
+  "sql": "SELECT purchase_month, ROUND(SUM(payment_value), 4) FROM fct_orders WHERE order_status = 'delivered' AND purchase_month LIKE '2017-%' GROUP BY purchase_month ORDER BY purchase_month"
+ },
+ {
+  "id": 12,
+  "difficulty": "medium",
+  "question": "What are the top 5 product categories by revenue from delivered orders?",
+  "sql": "SELECT category, ROUND(SUM(payment_value), 4) AS revenue FROM fct_orders WHERE order_status = 'delivered' GROUP BY category ORDER BY revenue DESC LIMIT 5"
+ },
+ {
+  "id": 13,
+  "difficulty": "medium",
+  "question": "What is the late-delivery rate in each customer state? Sort from highest to lowest.",
+  "sql": "SELECT customer_state, ROUND(AVG(is_late), 4) AS late_rate FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL GROUP BY customer_state ORDER BY late_rate DESC"
+ },
+ {
+  "id": 14,
+  "difficulty": "medium",
+  "question": "What is the average review score for late versus on-time delivered orders?",
+  "sql": "SELECT is_late, ROUND(AVG(review_score), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL AND review_score IS NOT NULL GROUP BY is_late ORDER BY is_late"
+ },
+ {
+  "id": 15,
+  "difficulty": "medium",
+  "question": "What is the average order value (payment) for each payment type?",
+  "sql": "SELECT payment_type, ROUND(AVG(payment_value), 4) FROM fct_orders WHERE payment_type IS NOT NULL GROUP BY payment_type ORDER BY payment_type"
+ },
+ {
+  "id": 16,
+  "difficulty": "medium",
+  "question": "How many orders were placed in each month of 2018?",
+  "sql": "SELECT purchase_month, COUNT(*) FROM fct_orders WHERE purchase_month LIKE '2018-%' GROUP BY purchase_month ORDER BY purchase_month"
+ },
+ {
+  "id": 17,
+  "difficulty": "medium",
+  "question": "Which 10 sellers generated the most item revenue (sum of item price) on delivered orders?",
+  "sql": "SELECT oi.seller_id, ROUND(SUM(oi.price), 4) AS revenue FROM order_items oi JOIN fct_orders f ON f.order_id = oi.order_id WHERE f.order_status = 'delivered' GROUP BY oi.seller_id ORDER BY revenue DESC LIMIT 10"
+ },
+ {
+  "id": 18,
+  "difficulty": "medium",
+  "question": "What share of orders with a review got a negative review (score 1 or 2)?",
+  "sql": "SELECT ROUND(AVG(is_negative_review), 4) FROM fct_orders WHERE review_score IS NOT NULL"
+ },
+ {
+  "id": 19,
+  "difficulty": "medium",
+  "question": "Which 5 categories with at least 500 delivered orders have the lowest average review score?",
+  "sql": "SELECT category, ROUND(AVG(review_score), 4) AS avg_score FROM fct_orders WHERE order_status = 'delivered' AND review_score IS NOT NULL GROUP BY category HAVING COUNT(*) >= 500 ORDER BY avg_score ASC LIMIT 5"
+ },
+ {
+  "id": 20,
+  "difficulty": "medium",
+  "question": "What is the average freight ratio (freight divided by item value) by customer state for delivered orders, highest first?",
+  "sql": "SELECT customer_state, ROUND(AVG(freight_ratio), 4) AS fr FROM fct_orders WHERE order_status = 'delivered' AND freight_ratio IS NOT NULL GROUP BY customer_state ORDER BY fr DESC"
+ },
+ {
+  "id": 21,
+  "difficulty": "hard",
+  "question": "What percentage of customers placed more than one order? Return it as a fraction.",
+  "sql": "SELECT ROUND(AVG(n > 1), 4) FROM (SELECT customer_unique_id, COUNT(*) AS n FROM fct_orders GROUP BY customer_unique_id)"
+ },
+ {
+  "id": 22,
+  "difficulty": "hard",
+  "question": "For delivered orders, what is the negative-review rate when the order arrived on time versus late?",
+  "sql": "SELECT is_late, ROUND(AVG(is_negative_review), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL AND review_score IS NOT NULL GROUP BY is_late ORDER BY is_late"
+ },
+ {
+  "id": 23,
+  "difficulty": "hard",
+  "question": "What was the month-over-month growth rate in delivered-order revenue for each month in 2017 (excluding January)?",
+  "sql": "WITH m AS (SELECT purchase_month, SUM(payment_value) AS rev FROM fct_orders WHERE order_status = 'delivered' AND purchase_month BETWEEN '2016-12' AND '2017-12' GROUP BY purchase_month), g AS (SELECT purchase_month, ROUND(rev / LAG(rev) OVER (ORDER BY purchase_month) - 1, 4) AS growth FROM m) SELECT purchase_month, growth FROM g WHERE purchase_month BETWEEN '2017-02' AND '2017-12' ORDER BY purchase_month"
+ },
+ {
+  "id": 24,
+  "difficulty": "hard",
+  "question": "Which seller states have the highest late-delivery rate on delivered orders, among states with at least 1000 such orders? Show the top 3.",
+  "sql": "SELECT main_seller_state, ROUND(AVG(is_late), 4) AS late_rate FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL GROUP BY main_seller_state HAVING COUNT(*) >= 1000 ORDER BY late_rate DESC LIMIT 3"
+ },
+ {
+  "id": 25,
+  "difficulty": "hard",
+  "question": "Among delivered orders, how does the late-delivery rate compare when the seller and customer are in the same state versus different states?",
+  "sql": "SELECT same_state, ROUND(AVG(is_late), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late IS NOT NULL AND same_state IS NOT NULL GROUP BY same_state ORDER BY same_state"
+ },
+ {
+  "id": 26,
+  "difficulty": "hard",
+  "question": "Who are the top 5 customers by total spend on delivered orders, and how many orders did each place?",
+  "sql": "SELECT customer_unique_id, ROUND(SUM(payment_value), 4) AS spend, COUNT(*) AS orders FROM fct_orders WHERE order_status = 'delivered' GROUP BY customer_unique_id ORDER BY spend DESC LIMIT 5"
+ },
+ {
+  "id": 27,
+  "difficulty": "hard",
+  "question": "What share of delivered-order revenue comes from the top 10 categories?",
+  "sql": "WITH c AS (SELECT category, SUM(payment_value) AS rev FROM fct_orders WHERE order_status = 'delivered' GROUP BY category) SELECT ROUND((SELECT SUM(rev) FROM (SELECT rev FROM c ORDER BY rev DESC LIMIT 10)) / SUM(rev), 4) FROM c"
+ },
+ {
+  "id": 28,
+  "difficulty": "hard",
+  "question": "For each payment type, what is the average number of installments and the share of orders paid in more than one installment?",
+  "sql": "SELECT payment_type, ROUND(AVG(installments), 4), ROUND(AVG(installments > 1), 4) FROM fct_orders WHERE payment_type IS NOT NULL GROUP BY payment_type ORDER BY payment_type",
+  "alt_sql": [
+   "SELECT payment_type, ROUND(AVG(payment_installments), 4), ROUND(AVG(payment_installments > 1), 4) FROM payments GROUP BY payment_type ORDER BY payment_type"
+  ],
+  "note": "Ambiguous: order-level (fct_orders, max installments per order) or payment-level (payments table). Both accepted."
+ },
+ {
+  "id": 29,
+  "difficulty": "hard",
+  "question": "How many sellers sold in more than 5 different product categories (English names) on delivered orders?",
+  "sql": "SELECT COUNT(*) FROM (SELECT oi.seller_id FROM order_items oi JOIN fct_orders f ON f.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN category_translation t ON t.product_category_name = p.product_category_name WHERE f.order_status = 'delivered' GROUP BY oi.seller_id HAVING COUNT(DISTINCT t.product_category_name_english) > 5)"
+ },
+ {
+  "id": 30,
+  "difficulty": "hard",
+  "question": "What is the average number of days late for late delivered orders, by month in 2018?",
+  "sql": "SELECT purchase_month, ROUND(AVG(days_late), 4) FROM fct_orders WHERE order_status = 'delivered' AND is_late = 1 AND purchase_month LIKE '2018-%' GROUP BY purchase_month ORDER BY purchase_month"
+ }
+]
