@@ -91,7 +91,7 @@ On macOS with a newer default Java: `brew install openjdk@17`, then
 
 Built from `outputs/tableau/MarketLens_Tableau.xlsx` (one sheet per extract below):
 - `monthly_kpis.csv`: orders, customers, revenue, AOV, late rate, negative-review rate by month
-- `state_fulfillment.csv`: delivery time, late rate and freight ratio by customer state (map)
+- `state_fulfillment.csv`: delivery time, late rate and freight ratio by customer state
 - `category_performance.csv`: revenue, review score and late rate by category
 - `segment_summary.csv`: customer and revenue share per RFM segment
 - `lateness_vs_reviews.csv`: negative-review rate by delivery timing
